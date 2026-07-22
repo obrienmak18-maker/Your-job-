@@ -1,5 +1,4 @@
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:your_job/features/ai_agents/domain/models/agent_request.dart';
+﻿import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:your_job/features/ai_agents/domain/models/career_agent_models.dart';
 import 'package:your_job/features/ai_agents/domain/models/learning_agent_models.dart';
 import 'package:your_job/features/ai_agents/domain/models/resource_models.dart';
@@ -204,5 +203,5 @@ class AIAgentsNotifier extends StateNotifier<AIAgentsState> {
 }
 
 final aiAgentsProvider = StateNotifierProvider<AIAgentsNotifier, AIAgentsState>(
-  AIAgentsNotifier.new,
+  (ref) => AIAgentsNotifier(),
 );

@@ -164,33 +164,33 @@ class CommunitySampleData {
 
   static final Map<String, List<CommunityComment>> comments = {
     'post-1': [
-      const CommunityComment(
+      CommunityComment(
         id: 'c1',
         postId: 'post-1',
         authorName: 'Lucas',
         authorAvatar: 'L',
         content: 'Félicitations ! Tu peux partager le lien ?',
-        timestamp: DateTime.now().subtract(Duration(minutes: 20)),
+        timestamp: DateTime.now().subtract(const Duration(minutes: 20)),
         likes: 3,
       ),
-      const CommunityComment(
+      CommunityComment(
         id: 'c2',
         postId: 'post-1',
         authorName: 'Sophie',
         authorAvatar: 'S',
         content: 'Super travail ! Le design a l\'air propre 👏',
-        timestamp: DateTime.now().subtract(Duration(minutes: 15)),
+        timestamp: DateTime.now().subtract(const Duration(minutes: 15)),
         likes: 5,
       ),
     ],
     'post-2': [
-      const CommunityComment(
+      CommunityComment(
         id: 'c3',
         postId: 'post-2',
         authorName: 'Thomas',
         authorAvatar: 'T',
         content: 'Figma sans hésitation ! La collaboration en temps réel est imbattable.',
-        timestamp: DateTime.now().subtract(Duration(hours: 1, minutes: 45)),
+        timestamp: DateTime.now().subtract(const Duration(hours: 1, minutes: 45)),
         likes: 8,
       ),
     ],

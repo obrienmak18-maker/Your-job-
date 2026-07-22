@@ -49,7 +49,7 @@ class NotificationNotifier extends StateNotifier<NotificationState> {
 }
 
 final notificationProvider = StateNotifierProvider<NotificationNotifier, NotificationState>(
-  NotificationNotifier.new,
+  (ref) => NotificationNotifier(),
 );
 
 /// Sample notifications for demo.

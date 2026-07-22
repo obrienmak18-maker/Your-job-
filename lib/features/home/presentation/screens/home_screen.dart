@@ -155,7 +155,7 @@ class _HeaderSection extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(PhosphorIconsRegular.bolt, size: 16, color: AppColors.primary),
+              Icon(PhosphorIconsRegular.lightning, size: 16, color: AppColors.primary),
               const SizedBox(width: 4),
               Text(
                 'Nv.${level ?? 1}',

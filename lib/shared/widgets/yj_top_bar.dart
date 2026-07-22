@@ -45,7 +45,6 @@ class YJTopBar extends StatelessWidget implements PreferredSizeWidget {
               ? Text(title!, style: AppTypography.h3)
               : null,
       actions: actions,
-      actionsPadding: const EdgeInsets.only(right: AppSpacing.sm),
     );
   }
 }

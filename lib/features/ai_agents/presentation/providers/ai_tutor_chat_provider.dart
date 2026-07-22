@@ -1,6 +1,5 @@
-import 'dart:async';
+﻿import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:your_job/features/ai_agents/domain/models/tutor_models.dart';
 import 'package:your_job/features/ai_agents/domain/services/tutor_agent.dart';
 import 'package:your_job/features/ai_agents/domain/models/resource_models.dart';
 import 'package:your_job/features/ai_agents/domain/services/resource_agent.dart';
@@ -123,5 +122,5 @@ class AITutorChatNotifier extends StateNotifier<AITutorChatState> {
 }
 
 final aiTutorChatProvider = StateNotifierProvider<AITutorChatNotifier, AITutorChatState>(
-  AITutorChatNotifier.new,
+  (ref) => AITutorChatNotifier(),
 );

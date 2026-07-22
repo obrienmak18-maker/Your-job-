@@ -1,4 +1,4 @@
-import 'package:firebase_auth/firebase_auth.dart';
+﻿import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
 /// Authentication result wrapper.
@@ -7,8 +7,8 @@ sealed class AuthResult {
 }
 
 final class AuthSuccess extends AuthResult {
-  final User user;
-  const AuthSuccess(this.user);
+  final User? user;
+  const AuthSuccess([this.user]);
 }
 
 final class AuthFailure extends AuthResult {
@@ -122,7 +122,7 @@ final class AuthService {
   Future<AuthResult> sendPasswordResetEmail(String email) async {
     try {
       await _auth.sendPasswordResetEmail(email: email.trim());
-      return const AuthSuccess(null as dynamic);
+      return AuthSuccess();
     } on FirebaseAuthException catch (e) {
       return AuthFailure(
         _mapAuthErrorMessage(e.code),
@@ -137,7 +137,7 @@ final class AuthService {
   Future<AuthResult> deleteAccount() async {
     try {
       await _auth.currentUser?.delete();
-      return const AuthSuccess(null as dynamic);
+      return AuthSuccess();
     } on FirebaseAuthException catch (e) {
       return AuthFailure(
         _mapAuthErrorMessage(e.code),

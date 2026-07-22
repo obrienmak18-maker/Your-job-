@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import 'package:your_job/features/ai_agents/domain/models/resource_models.dart';
 
 /// Tutor interaction with user.
 class TutorInteraction extends Equatable {

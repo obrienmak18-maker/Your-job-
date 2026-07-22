@@ -1,5 +1,4 @@
-import 'package:your_job/features/ai_agents/domain/models/progress_models.dart';
-
+﻿
 /// The Adaptive Engine calculates dynamic difficulty and learning velocity.
 class AdaptiveEngine {
   /// Calculate the dynamic score based on various inputs.
@@ -60,3 +59,4 @@ class AdaptiveEngine {
     return (last - previous).clamp(-1.0, 1.0);
   }
 }
+

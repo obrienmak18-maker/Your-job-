@@ -11,6 +11,7 @@ abstract final class AppColors {
   // Semantic
   static const Color success = Color(0xFF34C759);
   static const Color danger = Color(0xFFFF3B30);
+  static const Color error = Color(0xFFFF3B30);
   static const Color warning = Color(0xFFFF9500);
   static const Color info = Color(0xFF5AC8FA);
 
@@ -27,6 +28,7 @@ abstract final class AppColors {
   static const Color textSecondary = Color(0xFFAEB6C5);
   static const Color textTertiary = Color(0xFF6B7280);
   static const Color textDisabled = Color(0xFF4B5563);
+  static const Color textInverse = Color(0xFF171B24);
 
   // Gradients
   static const LinearGradient primaryGradient = LinearGradient(

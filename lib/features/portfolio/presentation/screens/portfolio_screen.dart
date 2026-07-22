@@ -72,7 +72,7 @@ class PortfolioScreen extends ConsumerWidget {
               ),
               SliverPadding(
                 padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
-                sliver: SliverGrid(
+                sliver: SliverGrid.builder(
                   gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                     crossAxisCount: 2,
                     mainAxisSpacing: AppSpacing.sm,
@@ -345,8 +345,7 @@ void _showProjectDetails(BuildContext context, PortfolioProject project) {
                     children: [
                       if (project.githubUrl != null)
                         Expanded(
-                          child: YJButton(
-                            text: 'Code',
+                          child: YJButton(label: 'Code',
                             icon: PhosphorIconsRegular.githubLogo,
                             variant: YJButtonVariant.secondary,
                             onPressed: () {},
@@ -356,8 +355,7 @@ void _showProjectDetails(BuildContext context, PortfolioProject project) {
                         const SizedBox(width: AppSpacing.sm),
                       if (project.liveUrl != null)
                         Expanded(
-                          child: YJButton(
-                            text: 'Voir',
+                          child: YJButton(label: 'Voir',
                             icon: PhosphorIconsRegular.globe,
                             onPressed: () {},
                           ),

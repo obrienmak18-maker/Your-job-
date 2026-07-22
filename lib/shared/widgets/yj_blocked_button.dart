@@ -18,8 +18,7 @@ class YJBlockedButton extends StatelessWidget {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.sm),
-      child: YJButton(
-        text: 'Je suis bloqué, aide-moi',
+      child: YJButton(label: 'Je suis bloqué, aide-moi',
         icon: PhosphorIconsRegular.lifebuoy,
         variant: YJButtonVariant.secondary,
         onPressed: () {
@@ -33,3 +32,4 @@ class YJBlockedButton extends StatelessWidget {
     );
   }
 }
+

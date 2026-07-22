@@ -93,8 +93,7 @@ class VerificationScreen extends StatelessWidget {
             _buildDetailRow('Date d\'obtention', 'Aujourd\'hui'),
             
             const SizedBox(height: AppSpacing.xl),
-            YJButton(
-              text: 'Voir le portfolio',
+            YJButton(label: 'Voir le portfolio',
               icon: PhosphorIconsRegular.briefcase,
               onPressed: () {
                 // Navigate to public portfolio
@@ -119,3 +118,4 @@ class VerificationScreen extends StatelessWidget {
     );
   }
 }
+

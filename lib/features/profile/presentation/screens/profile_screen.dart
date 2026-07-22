@@ -179,7 +179,7 @@ class ProfileScreen extends ConsumerWidget {
               // Badges grid
               SliverPadding(
                 padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
-                sliver: SliverGrid(
+                sliver: SliverGrid.builder(
                   gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                     crossAxisCount: 4,
                     mainAxisSpacing: AppSpacing.sm,

@@ -152,5 +152,5 @@ class CommunityNotifier extends StateNotifier<CommunityState> {
 
 final communityProvider =
     StateNotifierProvider<CommunityNotifier, CommunityState>(
-  CommunityNotifier.new,
+  (ref) => CommunityNotifier(),
 );
