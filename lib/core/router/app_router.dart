@@ -288,7 +288,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         name: 'aiCoach',
         pageBuilder: (context, state) => CustomTransitionPage(
           key: state.pageKey,
-          child: const AICoachScreen(),
+          child: const AITutorScreen(),
           transitionsBuilder: (context, animation, secondaryAnimation, child) {
             return FadeTransition(opacity: animation, child: child);
           },

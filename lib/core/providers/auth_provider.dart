@@ -102,7 +102,7 @@ class AuthNotifier extends StateNotifier<AuthState> {
         // Create initial Firestore profile
         await _firestoreService.saveUserProfile(
           UserProfile(
-            uid: user.uid,
+            uid: user!.uid,
             displayName: displayName,
             email: email,
             createdAt: DateTime.now(),
@@ -152,11 +152,11 @@ class AuthNotifier extends StateNotifier<AuthState> {
       case AuthSuccess(:final user):
         // Check if profile exists, create if not
         final existingProfile =
-            await _firestoreService.getUserProfile(user.uid);
+            await _firestoreService.getUserProfile(user!.uid);
         if (existingProfile == null) {
           await _firestoreService.saveUserProfile(
             UserProfile(
-              uid: user.uid,
+              uid: user!.uid,
               displayName: user.displayName ?? 'Utilisateur',
               email: user.email,
               photoUrl: user.photoURL,

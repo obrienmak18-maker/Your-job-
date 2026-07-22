@@ -197,7 +197,7 @@ void _showAddProjectDialog(BuildContext context) {
       backgroundColor: AppColors.surface,
       shape: RoundedRectangleBorder(borderRadius: AppRadius.lgAll),
       title: Text('Nouveau projet', style: AppTypography.h3),
-      content: const Text(
+      content: Text(
         'Cette fonctionnalité sera disponible prochainement. '
         'Tu pourras créer et partager tes projets ici.',
         style: AppTypography.bodySmall,

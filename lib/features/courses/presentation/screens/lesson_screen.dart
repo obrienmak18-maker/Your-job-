@@ -161,7 +161,7 @@ class _LessonContent extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        if (lesson.type == 'video')
+        if (lesson.type == LessonType.video)
           Container(
             height: 200,
             width: double.infinity,
@@ -174,7 +174,7 @@ class _LessonContent extends StatelessWidget {
               child: Icon(PhosphorIconsRegular.playCircle, size: 48, color: AppColors.textSecondary),
             ),
           )
-        else if (lesson.type == 'quiz')
+        else if (lesson.type == LessonType.quiz)
           Container(
             padding: const EdgeInsets.all(AppSpacing.md),
             decoration: BoxDecoration(
