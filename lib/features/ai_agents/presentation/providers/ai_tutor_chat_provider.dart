@@ -1,8 +1,10 @@
-﻿import 'dart:async';
+import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:your_job/features/ai_agents/domain/services/tutor_agent.dart';
 import 'package:your_job/features/ai_agents/domain/models/resource_models.dart';
 import 'package:your_job/features/ai_agents/domain/services/resource_agent.dart';
+
+import 'package:your_job/core/services/ai_failover_service.dart';
 
 /// Chat message from AI Tutor.
 class AITutorMessage {
@@ -59,6 +61,7 @@ class AITutorChatNotifier extends StateNotifier<AITutorChatState> {
 
   final TutorAgent _tutorAgent = const TutorAgent();
   final ResourceAgent _resourceAgent = const ResourceAgent();
+  final AIFailoverService _aiFailover = const AIFailoverService();
 
   void _initGreeting() {
     state = state.copyWith(
@@ -66,7 +69,7 @@ class AITutorChatNotifier extends StateNotifier<AITutorChatState> {
         AITutorMessage(
           id: 'greeting',
           role: 'assistant',
-          content: "Salut ! Je suis ton coach IA. Pose-moi tes questions ou clique sur 'Je suis bloqué'.",
+          content: "Salut ! Je suis ton coach IA. J'utilise désormais plusieurs modèles IA en simultané ! Pose-moi tes questions.",
           timestamp: DateTime.now(),
         ),
       ],
@@ -83,18 +86,34 @@ class AITutorChatNotifier extends StateNotifier<AITutorChatState> {
       messages: [...state.messages, AITutorMessage(id: 'u-${DateTime.now().millisecondsSinceEpoch}', role: 'user', content: message, timestamp: DateTime.now())],
     );
 
-    await Future.delayed(const Duration(milliseconds: 400));
+    try {
+      final responseText = await _aiFailover.generateText(
+        prompt: message,
+        systemPrompt: "Tu es le coach IA personnel de YOUR JOB. Tu aides l'utilisateur à apprendre de nouvelles compétences liées à sa future carrière. Sois concis, encourageant et pédagogique en français.",
+      );
 
-    final explanationResponse = await _tutorAgent.explainBeforeResource(
-      userId: userId,
-      resourceId: resourceId ?? 'current-lesson',
-      userContext: {'message': message},
-    );
-
-    state = state.copyWith(
-      isLoading: false,
-      messages: [...state.messages, AITutorMessage(id: 'a-${DateTime.now().millisecondsSinceEpoch}', role: 'assistant', content: explanationResponse.data?.summary ?? "Je peux t'aider.", timestamp: DateTime.now(), resourceId: resourceId)],
-    );
+      state = state.copyWith(
+        isLoading: false,
+        messages: [...state.messages, AITutorMessage(
+          id: 'a-${DateTime.now().millisecondsSinceEpoch}', 
+          role: 'assistant', 
+          content: responseText, 
+          timestamp: DateTime.now(), 
+          resourceId: resourceId
+        )],
+      );
+    } catch (e) {
+      state = state.copyWith(
+        isLoading: false,
+        messages: [...state.messages, AITutorMessage(
+          id: 'err-${DateTime.now().millisecondsSinceEpoch}', 
+          role: 'assistant', 
+          content: "Désolé, tous mes serveurs IA sont temporairement inaccessibles ($e).", 
+          timestamp: DateTime.now(), 
+          resourceId: resourceId
+        )],
+      );
+    }
   }
 
   Future<void> getAlternative({

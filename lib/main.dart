@@ -5,9 +5,13 @@ import 'package:your_job/core/router/app_router.dart';
 import 'package:your_job/core/theme/app_theme.dart';
 import 'package:your_job/core/storage/offline_storage.dart';
 import 'package:your_job/core/services/firebase_service.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  // Load environment variables
+  await dotenv.load(fileName: ".env");
 
   // Initialize offline storage
   await OfflineStorageService.initialize();
