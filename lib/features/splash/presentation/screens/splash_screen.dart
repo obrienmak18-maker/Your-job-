@@ -33,11 +33,17 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
 
     if (!mounted) return;
 
-    // Check auth state and redirect accordingly
-    final authState = ref.read(authProvider);
-    if (authState.isAuthenticated) {
-      context.go(AppRoutes.home);
-    } else {
+    // Check auth state and redirect accordingly.
+    // If Firebase is not configured yet, this will throw, so we catch it and go to welcome.
+    try {
+      final authState = ref.read(authProvider);
+      if (authState.isAuthenticated) {
+        context.go(AppRoutes.home);
+      } else {
+        context.go(AppRoutes.welcome);
+      }
+    } catch (e) {
+      debugPrint('Firebase not initialized or auth error: $e');
       context.go(AppRoutes.welcome);
     }
   }
