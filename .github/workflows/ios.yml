@@ -62,6 +62,26 @@ jobs:
       - name: Generate platform files
         run: flutter create . --org com.yourjob --platforms=ios --project-name your_job
 
+      - name: Set iOS deployment target for Firebase
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          podfile = Path("ios/Podfile")
+          content = podfile.read_text()
+          updated, count = re.subn(
+              r"^\\s*#?\\s*platform :ios,.*$",
+              "platform :ios, '13.0'",
+              content,
+              count=1,
+              flags=re.MULTILINE,
+          )
+          if count == 0:
+              updated = "platform :ios, '13.0'\\n" + content
+          podfile.write_text(updated)
+          PY
+
       - name: Install dependencies
         run: flutter pub get
 
