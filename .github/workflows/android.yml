@@ -35,6 +35,8 @@ jobs:
       - name: Generate platform files
         run: flutter create . --org com.yourjob --platforms=android --project-name your_job
 
+      - name: Remove Flutter template widget test
+        run: rm -f test/widget_test.dart
       - name: Install dependencies
         run: flutter pub get
 
