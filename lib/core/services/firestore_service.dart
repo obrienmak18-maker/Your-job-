@@ -1,4 +1,4 @@
-import 'package:cloud_firestore/cloud_database.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:your_job/features/orientation/domain/models/career.dart';
 
 /// User profile data persisted in Firestore.
