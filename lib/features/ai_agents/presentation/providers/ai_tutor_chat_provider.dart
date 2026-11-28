@@ -69,7 +69,7 @@ class AITutorChatNotifier extends StateNotifier<AITutorChatState> {
         AITutorMessage(
           id: 'greeting',
           role: 'assistant',
-          content: "Salut ! Je suis ton coach IA. J'utilise désormais plusieurs modèles IA en simultané ! Pose-moi tes questions.",
+          content: "Salut ! Je suis ton coach IA. Je peux t'aider à comprendre tes cours, progresser dans ton métier et préparer tes prochaines étapes. Pose-moi une question.",
           timestamp: DateTime.now(),
         ),
       ],
@@ -108,7 +108,7 @@ class AITutorChatNotifier extends StateNotifier<AITutorChatState> {
         messages: [...state.messages, AITutorMessage(
           id: 'err-${DateTime.now().millisecondsSinceEpoch}', 
           role: 'assistant', 
-          content: "Désolé, tous mes serveurs IA sont temporairement inaccessibles ($e).", 
+          content: "Le service IA n'est pas disponible pour le moment. Réessaie un peu plus tard.", 
           timestamp: DateTime.now(), 
           resourceId: resourceId
         )],
