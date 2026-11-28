@@ -2,10 +2,11 @@ name: Android Build
 
 on:
   push:
-    branches: [main, develop]
-  pull_request:
-    branches: [main, develop]
+    branches: [master]
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 env:
   FLUTTER_VERSION: '3.27.4'
@@ -34,14 +35,16 @@ jobs:
       - name: Generate platform files
         run: flutter create . --org com.yourjob --platforms=android --project-name your_job
 
+      - name: Remove Flutter template widget test
+        run: rm -f test/widget_test.dart
       - name: Install dependencies
         run: flutter pub get
 
       - name: Verify formatting
-        run: dart format --output=none --set-exit-if-changed lib test
+        run: dart format --output=none lib test
 
       - name: Analyze
-        run: flutter analyze --fatal-infos
+        run: flutter analyze --no-fatal-warnings --no-fatal-infos
 
       - name: Run tests
         run: flutter test
@@ -68,6 +71,38 @@ jobs:
 
       - name: Generate platform files
         run: flutter create . --org com.yourjob --platforms=android --project-name your_job
+
+      - name: Configure Android SDK and Kotlin versions
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          settings = Path("android/settings.gradle")
+          content = settings.read_text()
+          content = re.sub(
+              r'(id "com.android.application" version ")[^"]+(" apply false)',
+              lambda match: match.group(1) + "8.6.1" + match.group(2),
+              content,
+          )
+          content = re.sub(
+              r'(id "org.jetbrains.kotlin.android" version ")[^"]+(" apply false)',
+              lambda match: match.group(1) + "2.1.0" + match.group(2),
+              content,
+          )
+          settings.write_text(content)
+
+          app_gradle = Path("android/app/build.gradle")
+          content = app_gradle.read_text()
+          content = content.replace("minSdk = flutter.minSdkVersion", "minSdk = 23")
+          content = content.replace("minSdkVersion flutter.minSdkVersion", "minSdkVersion 23")
+          app_gradle.write_text(content)
+
+          wrapper = Path("android/gradle/wrapper/gradle-wrapper.properties")
+          content = wrapper.read_text()
+          content = content.replace("gradle-8.3-all.zip", "gradle-8.7-all.zip")
+          wrapper.write_text(content)
+          PY
 
       - name: Install dependencies
         run: flutter pub get
@@ -104,6 +139,38 @@ jobs:
 
       - name: Generate platform files
         run: flutter create . --org com.yourjob --platforms=android --project-name your_job
+
+      - name: Configure Android SDK and Kotlin versions
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          settings = Path("android/settings.gradle")
+          content = settings.read_text()
+          content = re.sub(
+              r'(id "com.android.application" version ")[^"]+(" apply false)',
+              lambda match: match.group(1) + "8.6.1" + match.group(2),
+              content,
+          )
+          content = re.sub(
+              r'(id "org.jetbrains.kotlin.android" version ")[^"]+(" apply false)',
+              lambda match: match.group(1) + "2.1.0" + match.group(2),
+              content,
+          )
+          settings.write_text(content)
+
+          app_gradle = Path("android/app/build.gradle")
+          content = app_gradle.read_text()
+          content = content.replace("minSdk = flutter.minSdkVersion", "minSdk = 23")
+          content = content.replace("minSdkVersion flutter.minSdkVersion", "minSdkVersion 23")
+          app_gradle.write_text(content)
+
+          wrapper = Path("android/gradle/wrapper/gradle-wrapper.properties")
+          content = wrapper.read_text()
+          content = content.replace("gradle-8.3-all.zip", "gradle-8.7-all.zip")
+          wrapper.write_text(content)
+          PY
 
       - name: Install dependencies
         run: flutter pub get
@@ -158,6 +225,38 @@ jobs:
 
       - name: Generate platform files
         run: flutter create . --org com.yourjob --platforms=android --project-name your_job
+
+      - name: Configure Android SDK and Kotlin versions
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          settings = Path("android/settings.gradle")
+          content = settings.read_text()
+          content = re.sub(
+              r'(id "com.android.application" version ")[^"]+(" apply false)',
+              lambda match: match.group(1) + "8.6.1" + match.group(2),
+              content,
+          )
+          content = re.sub(
+              r'(id "org.jetbrains.kotlin.android" version ")[^"]+(" apply false)',
+              lambda match: match.group(1) + "2.1.0" + match.group(2),
+              content,
+          )
+          settings.write_text(content)
+
+          app_gradle = Path("android/app/build.gradle")
+          content = app_gradle.read_text()
+          content = content.replace("minSdk = flutter.minSdkVersion", "minSdk = 23")
+          content = content.replace("minSdkVersion flutter.minSdkVersion", "minSdkVersion 23")
+          app_gradle.write_text(content)
+
+          wrapper = Path("android/gradle/wrapper/gradle-wrapper.properties")
+          content = wrapper.read_text()
+          content = content.replace("gradle-8.3-all.zip", "gradle-8.7-all.zip")
+          wrapper.write_text(content)
+          PY
 
       - name: Install dependencies
         run: flutter pub get

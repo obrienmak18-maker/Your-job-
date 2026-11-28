@@ -15,7 +15,9 @@ class ProgressAgent {
 
     final analysis = ProgressAnalysis(
       userId: userId,
-      currentLevel: 'intermediate',
+      dynamicScore: 0.5,
+      adaptiveLevel: 'Intermédiaire',
+      learningVelocity: 1.2,
       xp: 750,
       skillLevels: {
         'HTML': 0.8,
@@ -44,16 +46,16 @@ class ProgressAgent {
     await Future.delayed(const Duration(milliseconds: 400));
 
     // Mock: increase difficulty if user is doing well
-    final newDifficulty = performance['successRate'] > 0.8
-        ? 'advanced'
+    final newDifficultyScore = performance['successRate'] > 0.8
+        ? 0.8
         : performance['successRate'] > 0.5
-            ? 'intermediate'
-            : 'beginner';
+            ? 0.5
+            : 0.2;
 
     final adjustment = DifficultyAdjustment(
       adjustmentId: 'adj-$userId',
       userId: userId,
-      newDifficulty: newDifficulty,
+      newDifficultyScore: newDifficultyScore,
       reason: 'Performance analyse: ${performance['successRate'] * 100}% de réussite',
       timestamp: DateTime.now(),
     );

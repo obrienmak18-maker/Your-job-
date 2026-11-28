@@ -9,10 +9,7 @@ import 'package:your_job/core/theme/app_spacing.dart';
 import 'package:your_job/core/theme/app_typography.dart';
 import 'package:your_job/features/certificates/domain/models/certificate.dart';
 import 'package:your_job/shared/widgets/widgets.dart';
-import 'package:your_job/core/theme/app_radius.dart';
-import 'package:your_job/core/theme/app_spacing.dart';
-import 'package:your_job/core/theme/app_typography.dart';
-import 'package:your_job/features/certificates/domain/models/certificate.dart';
+
 
 /// Certificates screen — showcase of earned certificates.
 class CertificatesScreen extends ConsumerWidget {
@@ -73,8 +70,7 @@ class CertificatesScreen extends ConsumerWidget {
               ),
               Padding(
                 padding: const EdgeInsets.all(AppSpacing.md),
-                child: YJButton(
-                  text: 'Générer mon Career Pack',
+                child: YJButton(label: 'Générer mon Career Pack',
                   icon: PhosphorIconsRegular.sparkle,
                   onPressed: () {
                     context.push('/career-pack');

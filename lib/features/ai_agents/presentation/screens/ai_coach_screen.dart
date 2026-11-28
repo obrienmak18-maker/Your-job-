@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:your_job/core/providers/auth_provider.dart';
 import 'package:your_job/core/theme/app_colors.dart';
 import 'package:your_job/core/theme/app_radius.dart';
 import 'package:your_job/core/theme/app_spacing.dart';
@@ -31,7 +32,7 @@ class _AITutorScreenState extends ConsumerState<AITutorScreen> {
     final text = _controller.text.trim();
     if (text.isEmpty) return;
     ref.read(aiTutorChatProvider.notifier).sendMessage(
-          userId: 'user-1',
+          userId: ref.read(authProvider).user?.uid ?? 'guest',
           message: text,
           resourceId: widget.resourceId,
         );

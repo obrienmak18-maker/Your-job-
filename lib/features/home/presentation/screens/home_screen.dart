@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
-import 'package:your_job/core/providers/auth_provider.dart';
+import 'package:your_job/core/constants/app_routes.dart';
 import 'package:your_job/core/providers/connectivity_provider.dart';
 import 'package:your_job/core/providers/user_session_provider.dart';
 import 'package:your_job/core/theme/app_colors.dart';
@@ -66,7 +67,10 @@ class HomeScreen extends ConsumerWidget {
                                 .animate()
                                 .fadeIn(duration: 400.ms),
                             const SizedBox(height: AppSpacing.lg),
-                            _ContinueCourseCard(careerTitle: career?.title)
+                            _ContinueCourseCard(
+                              careerTitle: career?.title,
+                              onTap: () => context.push(AppRoutes.path),
+                            )
                                 .animate(delay: 100.ms)
                                 .fadeIn(duration: 400.ms)
                                 .slideY(begin: 0.1, end: 0),
@@ -104,10 +108,11 @@ class HomeScreen extends ConsumerWidget {
           ),
         ),
       ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () {},
+      floatingActionButton: FloatingActionButton.extended(
+        onPressed: () => context.push(AppRoutes.aiCoach),
         backgroundColor: AppColors.primary,
-        child: const Icon(PhosphorIconsRegular.robot, color: AppColors.textPrimary),
+        icon: const Icon(PhosphorIconsRegular.robot, color: AppColors.textPrimary),
+        label: const Text('Coach IA'),
       ),
     );
   }
@@ -155,7 +160,7 @@ class _HeaderSection extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(PhosphorIconsRegular.bolt, size: 16, color: AppColors.primary),
+              Icon(PhosphorIconsRegular.lightning, size: 16, color: AppColors.primary),
               const SizedBox(width: 4),
               Text(
                 'Nv.${level ?? 1}',
@@ -173,9 +178,10 @@ class _HeaderSection extends StatelessWidget {
 }
 
 class _ContinueCourseCard extends StatelessWidget {
-  const _ContinueCourseCard({this.careerTitle});
+  const _ContinueCourseCard({this.careerTitle, required this.onTap});
 
   final String? careerTitle;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -183,7 +189,7 @@ class _ContinueCourseCard extends StatelessWidget {
 
     return YJCard(
       elevated: true,
-      onTap: () {},
+      onTap: onTap,
       padding: const EdgeInsets.all(AppSpacing.lg),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

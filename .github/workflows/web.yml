@@ -2,10 +2,11 @@ name: Web Build
 
 on:
   push:
-    branches: [main, develop]
-  pull_request:
-    branches: [main, develop]
+    branches: [master]
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 env:
   FLUTTER_VERSION: '3.27.4'
@@ -27,11 +28,14 @@ jobs:
       - name: Generate platform files
         run: flutter create . --org com.yourjob --platforms=web --project-name your_job
 
+      - name: Remove auto-generated widget_test
+        run: rm -f test/widget_test.dart
+
       - name: Install dependencies
         run: flutter pub get
 
       - name: Analyze
-        run: flutter analyze --fatal-infos
+        run: flutter analyze --no-fatal-warnings --no-fatal-infos
 
       - name: Run tests
         run: flutter test

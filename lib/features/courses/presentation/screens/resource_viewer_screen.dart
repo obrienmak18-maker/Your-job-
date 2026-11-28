@@ -103,8 +103,7 @@ class _ResourceViewerScreenState extends ConsumerState<ResourceViewerScreen> {
                 message: "Avant de commencer, voici ce que tu dois retenir de cette ressource. L'objectif est de comprendre les concepts fondamentaux qui te serviront pour la suite.",
               ),
               const SizedBox(height: AppSpacing.md),
-              YJButton(
-                text: 'Ouvrir la ressource',
+              YJButton(label: 'Ouvrir la ressource',
                 icon: PhosphorIconsRegular.arrowSquareOut,
                 onPressed: _openResource,
               ),
@@ -122,8 +121,7 @@ class _ResourceViewerScreenState extends ConsumerState<ResourceViewerScreen> {
                 ),
                 const SizedBox(height: AppSpacing.md),
               ],
-              YJButton(
-                text: 'J\'ai terminé',
+              YJButton(label: 'J\'ai terminé',
                 icon: PhosphorIconsRegular.check,
                 onPressed: () {
                   setState(() => _isCompleted = true);
@@ -139,8 +137,7 @@ class _ResourceViewerScreenState extends ConsumerState<ResourceViewerScreen> {
                 message: "Bravo pour avoir terminé cette ressource ! Faisons un point rapide sur ce que tu as appris.",
               ),
               const SizedBox(height: AppSpacing.md),
-              YJButton(
-                text: 'Passer au quiz rapide',
+              YJButton(label: 'Passer au quiz rapide',
                 onPressed: () {
                   // Navigate to quiz or back
                   context.pop(true); // pass true to indicate completion
@@ -153,3 +150,4 @@ class _ResourceViewerScreenState extends ConsumerState<ResourceViewerScreen> {
     );
   }
 }
+

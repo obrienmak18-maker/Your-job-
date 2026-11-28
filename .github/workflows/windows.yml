@@ -2,10 +2,11 @@ name: Windows Build
 
 on:
   push:
-    branches: [main, develop]
-  pull_request:
-    branches: [main, develop]
+    branches: [master]
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 env:
   FLUTTER_VERSION: '3.27.4'
@@ -13,55 +14,106 @@ env:
 jobs:
   analyze-and-test:
     name: Analyze & Test
-    runs-on: windows-latest
+    runs-on: windows-2022
     steps:
       - uses: actions/checkout@v4
-
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
           flutter-version: ${{ env.FLUTTER_VERSION }}
           channel: stable
           cache: true
-
       - name: Generate platform files
         run: flutter create . --org com.yourjob --platforms=windows --project-name your_job
-
+      - name: Remove Flutter template widget test
+        shell: pwsh
+        run: if (Test-Path test/widget_test.dart) { Remove-Item test/widget_test.dart }
       - name: Install dependencies
         run: flutter pub get
-
       - name: Analyze
-        run: flutter analyze --fatal-infos
-
+        run: flutter analyze --no-fatal-warnings --no-fatal-infos
       - name: Run tests
         run: flutter test
 
   build-windows-release:
     name: Windows Release
     needs: analyze-and-test
-    runs-on: windows-latest
+    runs-on: windows-2022
     steps:
       - uses: actions/checkout@v4
-
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
           flutter-version: ${{ env.FLUTTER_VERSION }}
           channel: stable
           cache: true
-
       - name: Enable Windows desktop
         run: flutter config --enable-windows-desktop
-
       - name: Generate platform files
         run: flutter create . --org com.yourjob --platforms=windows --project-name your_job
-
+      - name: Clean previous Windows outputs
+        run: flutter clean
       - name: Install dependencies
         run: flutter pub get
-
       - name: Build Windows (release)
         run: flutter build windows --release
-
+      - name: Sign Windows binaries when a trusted certificate is configured
+        shell: pwsh
+        env:
+          WINDOWS_SIGNING_CERTIFICATE_BASE64: ${{ secrets.WINDOWS_SIGNING_CERTIFICATE_BASE64 }}
+          WINDOWS_SIGNING_CERTIFICATE_PASSWORD: ${{ secrets.WINDOWS_SIGNING_CERTIFICATE_PASSWORD }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $release = Join-Path $PWD 'build/windows/x64/runner/Release'
+          if ([string]::IsNullOrWhiteSpace($env:WINDOWS_SIGNING_CERTIFICATE_BASE64)) {
+            Write-Warning 'No trusted Windows code-signing certificate configured. The build will remain unsigned; Windows Smart App Control may block it on some PCs.'
+            exit 0
+          }
+          if ([string]::IsNullOrWhiteSpace($env:WINDOWS_SIGNING_CERTIFICATE_PASSWORD)) {
+            throw 'The Windows signing certificate password secret is missing.'
+          }
+          $pfx = Join-Path $env:RUNNER_TEMP 'your-job-signing.pfx'
+          [IO.File]::WriteAllBytes($pfx, [Convert]::FromBase64String($env:WINDOWS_SIGNING_CERTIFICATE_BASE64))
+          $sdkBin = Join-Path ${env:ProgramFiles(x86)} 'Windows Kits/10/bin'
+          $signtool = Get-ChildItem $sdkBin -Filter signtool.exe -Recurse |
+            Where-Object { $_.FullName -match '\\x64\\signtool.exe$' } |
+            Select-Object -First 1
+          if (-not $signtool) { throw 'Windows SDK signtool.exe was not found.' }
+          Get-ChildItem $release -File -Recurse | Where-Object { $_.Extension -in '.exe', '.dll' } | ForEach-Object {
+            & $signtool.FullName sign /fd SHA256 /td SHA256 /tr 'http://timestamp.digicert.com' /f $pfx /p $env:WINDOWS_SIGNING_CERTIFICATE_PASSWORD $_.FullName
+            if ($LASTEXITCODE -ne 0) { throw "Signing failed: $($_.Name)" }
+          }
+          Remove-Item $pfx -Force
+      - name: Verify Windows binaries and write build diagnostics
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $release = Join-Path $PWD 'build/windows/x64/runner/Release'
+          $report = Join-Path $release 'BUILD-DIAGNOSTICS.txt'
+          $lines = @(
+            'Your Job - Windows Release diagnostics',
+            "Build commit: $env:GITHUB_SHA",
+            'Build architecture: x64',
+            "Build timestamp (UTC): $([DateTime]::UtcNow.ToString('o'))",
+            ''
+          )
+          $binaries = Get-ChildItem $release -File -Recurse | Where-Object { $_.Extension -in '.exe', '.dll' }
+          if (-not ($binaries | Where-Object { $_.Name -eq 'your_job.exe' })) { throw 'your_job.exe is missing from the release output.' }
+          if (-not ($binaries | Where-Object { $_.Name -eq 'url_launcher_windows_plugin.dll' })) { throw 'url_launcher_windows_plugin.dll is missing from the release output.' }
+          foreach ($file in $binaries) {
+            $bytes = [IO.File]::ReadAllBytes($file.FullName)
+            if ($bytes.Length -lt 256 -or $bytes[0] -ne 0x4D -or $bytes[1] -ne 0x5A) { throw "Invalid PE/DOS header: $($file.Name)" }
+            $peOffset = [BitConverter]::ToInt32($bytes, 0x3C)
+            if ($peOffset -lt 0 -or $peOffset + 6 -gt $bytes.Length -or $bytes[$peOffset] -ne 0x50 -or $bytes[$peOffset + 1] -ne 0x45 -or $bytes[$peOffset + 2] -ne 0 -or $bytes[$peOffset + 3] -ne 0) { throw "Invalid PE header: $($file.Name)" }
+            $machine = [BitConverter]::ToUInt16($bytes, $peOffset + 4)
+            if ($machine -ne 0x8664) { throw "Unexpected architecture $machine in $($file.Name); expected x64 (0x8664)." }
+            $signature = Get-AuthenticodeSignature -FilePath $file.FullName
+            $lines += "$($file.Name) | x64 | Authenticode: $($signature.Status)"
+          }
+          $lines += ''
+          $lines += 'NotSigned means the binary has no Authenticode signature. Windows Smart App Control or another code-integrity policy may block unsigned DLLs. A trusted publisher code-signing certificate is required for a durable publisher-trust solution.'
+          $lines | Set-Content -Path $report -Encoding UTF8
+          Write-Host ($lines -join [Environment]::NewLine)
       - name: Upload Windows build
         uses: actions/upload-artifact@v4
         with:

@@ -9,6 +9,9 @@ import 'package:your_job/core/services/firebase_service.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
+  // Provider API keys must never be loaded from a client-side .env file.
+  // AI requests will be enabled through a secured backend endpoint.
+
   // Initialize offline storage
   await OfflineStorageService.initialize();
 

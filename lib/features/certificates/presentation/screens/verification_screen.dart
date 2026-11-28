@@ -5,7 +5,6 @@ import 'package:your_job/core/theme/app_colors.dart';
 import 'package:your_job/core/theme/app_radius.dart';
 import 'package:your_job/core/theme/app_spacing.dart';
 import 'package:your_job/core/theme/app_typography.dart';
-import 'package:your_job/shared/widgets/widgets.dart';
 
 /// Public verification screen for a Career Pack.
 class VerificationScreen extends StatelessWidget {
@@ -18,17 +17,16 @@ class VerificationScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Note: In a real app, this would fetch data based on packId.
-    // For now, we mock the success state.
-    final bool isVerified = true;
-
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
         leading: IconButton(
-          icon: Icon(PhosphorIconsRegular.arrowLeft, color: AppColors.textPrimary),
+          icon: const Icon(
+            PhosphorIconsRegular.arrowLeft,
+            color: AppColors.textPrimary,
+          ),
           onPressed: () => context.pop(),
         ),
         title: Text('Vérification', style: AppTypography.h3),
@@ -39,67 +37,43 @@ class VerificationScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            if (isVerified)
-              Container(
-                padding: const EdgeInsets.all(AppSpacing.lg),
-                decoration: BoxDecoration(
-                  color: AppColors.success.withValues(alpha: 0.1),
-                  borderRadius: AppRadius.lgAll,
-                  border: Border.all(color: AppColors.success.withValues(alpha: 0.3)),
-                ),
-                child: Column(
-                  children: [
-                    Icon(PhosphorIconsFill.checkCircle, size: 64, color: AppColors.success),
-                    const SizedBox(height: AppSpacing.md),
-                    Text(
-                      'Career Pack Valide',
-                      style: AppTypography.h2.copyWith(color: AppColors.success),
-                    ),
-                    const SizedBox(height: AppSpacing.sm),
-                    Text(
-                      'Ce certificat a bien été délivré par YOUR JOB.',
-                      style: AppTypography.body,
-                      textAlign: TextAlign.center,
-                    ),
-                  ],
-                ),
-              )
-            else
-              Container(
-                padding: const EdgeInsets.all(AppSpacing.lg),
-                decoration: BoxDecoration(
-                  color: AppColors.error.withValues(alpha: 0.1),
-                  borderRadius: AppRadius.lgAll,
-                  border: Border.all(color: AppColors.error.withValues(alpha: 0.3)),
-                ),
-                child: Column(
-                  children: [
-                    Icon(PhosphorIconsFill.warningCircle, size: 64, color: AppColors.error),
-                    const SizedBox(height: AppSpacing.md),
-                    Text(
-                      'Non valide',
-                      style: AppTypography.h2.copyWith(color: AppColors.error),
-                    ),
-                  ],
-                ),
+            Container(
+              padding: const EdgeInsets.all(AppSpacing.lg),
+              decoration: BoxDecoration(
+                color: AppColors.surface,
+                borderRadius: AppRadius.lgAll,
+                border: Border.all(color: AppColors.border),
               ),
-
-            const SizedBox(height: AppSpacing.xl),
-            Text('Détails du candidat', style: AppTypography.h2),
-            const SizedBox(height: AppSpacing.md),
-            
-            _buildDetailRow('Identifiant', packId),
-            _buildDetailRow('Statut', 'Vérifié'),
-            _buildDetailRow('Date d\'obtention', 'Aujourd\'hui'),
-            
-            const SizedBox(height: AppSpacing.xl),
-            YJButton(
-              text: 'Voir le portfolio',
-              icon: PhosphorIconsRegular.briefcase,
-              onPressed: () {
-                // Navigate to public portfolio
-              },
+              child: Column(
+                children: [
+                  const Icon(
+                    PhosphorIconsRegular.warningCircle,
+                    size: 56,
+                    color: AppColors.textSecondary,
+                  ),
+                  const SizedBox(height: AppSpacing.md),
+                  Text(
+                    'Vérification indisponible',
+                    style: AppTypography.h2,
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: AppSpacing.sm),
+                  Text(
+                    'Ce code ne peut pas encore être confirmé auprès de la base officielle YOUR JOB.',
+                    style: AppTypography.body.copyWith(
+                      color: AppColors.textSecondary,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                ],
+              ),
             ),
+            const SizedBox(height: AppSpacing.xl),
+            Text('Détails du certificat', style: AppTypography.h2),
+            const SizedBox(height: AppSpacing.md),
+            _buildDetailRow('Identifiant', packId),
+            _buildDetailRow('Statut', 'Non vérifiable pour le moment'),
+            _buildDetailRow('Date d’obtention', 'Non disponible'),
           ],
         ),
       ),
@@ -110,10 +84,26 @@ class VerificationScreen extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(bottom: AppSpacing.sm),
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(label, style: AppTypography.body.copyWith(color: AppColors.textSecondary)),
-          Text(value, style: AppTypography.body.copyWith(fontWeight: FontWeight.w600)),
+          Expanded(
+            child: Text(
+              label,
+              style: AppTypography.body.copyWith(
+                color: AppColors.textSecondary,
+              ),
+            ),
+          ),
+          const SizedBox(width: AppSpacing.md),
+          Expanded(
+            child: Text(
+              value,
+              textAlign: TextAlign.end,
+              style: AppTypography.body.copyWith(
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
         ],
       ),
     );

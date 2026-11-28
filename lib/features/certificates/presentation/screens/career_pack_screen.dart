@@ -84,16 +84,14 @@ class CareerPackScreen extends ConsumerWidget {
             const SizedBox(height: AppSpacing.lg),
 
             // Actions
-            YJButton(
-              text: 'Télécharger le PDF',
+            YJButton(label: 'Télécharger le PDF',
               icon: PhosphorIconsRegular.downloadSimple,
               onPressed: () {
                 // TODO: Download PDF
               },
             ),
             const SizedBox(height: AppSpacing.sm),
-            YJButton(
-              text: 'Partager sur LinkedIn',
+            YJButton(label: 'Partager sur LinkedIn',
               icon: PhosphorIconsRegular.linkedinLogo,
               variant: YJButtonVariant.secondary,
               onPressed: () {
@@ -101,8 +99,7 @@ class CareerPackScreen extends ConsumerWidget {
               },
             ),
             const SizedBox(height: AppSpacing.sm),
-            YJButton(
-              text: 'Voir ma page publique',
+            YJButton(label: 'Voir ma page publique',
               icon: PhosphorIconsRegular.globe,
               variant: YJButtonVariant.outline,
               onPressed: () {
@@ -116,3 +113,4 @@ class CareerPackScreen extends ConsumerWidget {
     );
   }
 }
+

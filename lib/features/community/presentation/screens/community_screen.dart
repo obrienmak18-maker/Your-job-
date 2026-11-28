@@ -498,7 +498,7 @@ class _EmptyFeed extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Icon(
-              PhosphorIconsRegular.chsCircle,
+              PhosphorIconsRegular.chatCircle,
               size: 64,
               color: AppColors.textTertiary,
             ),

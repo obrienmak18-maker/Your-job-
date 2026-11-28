@@ -18,4 +18,7 @@ abstract final class AppRoutes {
   static const String resourceViewer = '/resource-viewer';
   static const String careerPack = '/career-pack';
   static const String verify = '/verify';
+  static const String aiCoach = '/ai-coach';
+  static const String certificates = '/certificates';
+  static const String portfolio = '/portfolio';
 }

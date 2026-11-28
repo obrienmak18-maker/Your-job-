@@ -1,4 +1,5 @@
-import 'package:hive_ce_flutter/hive_ce_flutter.dart';
+import 'package:hive_ce/hive_ce.dart';
+import 'package:hive_ce_flutter/hive_flutter.dart';
 
 /// Offline storage service using Hive.
 /// Caches user data, courses, and progress for offline access.

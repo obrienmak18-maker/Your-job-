@@ -66,5 +66,5 @@ class ConnectivityNotifier extends StateNotifier<ConnectivityState> {
 }
 
 final connectivityProvider = StateNotifierProvider<ConnectivityNotifier, ConnectivityState>(
-  ConnectivityNotifier.new,
+  (ref) => ConnectivityNotifier(),
 );
