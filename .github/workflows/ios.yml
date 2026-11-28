@@ -80,6 +80,16 @@ jobs:
           if count == 0:
               updated = "platform :ios, '13.0'\n" + content
           podfile.write_text(updated)
+
+          project = Path("ios/Runner.xcodeproj/project.pbxproj")
+          if project.exists():
+              content = project.read_text()
+              content = re.sub(
+                  r"IPHONEOS_DEPLOYMENT_TARGET = [0-9.]+;",
+                  "IPHONEOS_DEPLOYMENT_TARGET = 13.0;",
+                  content,
+              )
+              project.write_text(content)
           PY
 
       - name: Install dependencies
@@ -124,6 +134,36 @@ jobs:
 
       - name: Generate platform files
         run: flutter create . --org com.yourjob --platforms=macos --project-name your_job
+
+      - name: Set macOS deployment target for Firebase
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          podfile = Path("macos/Podfile")
+          content = podfile.read_text()
+          updated, count = re.subn(
+              r"^\\s*#?\\s*platform :osx,.*$",
+              "platform :osx, '10.15'",
+              content,
+              count=1,
+              flags=re.MULTILINE,
+          )
+          if count == 0:
+              updated = "platform :osx, '10.15'\\n" + content
+          podfile.write_text(updated)
+
+          project = Path("macos/Runner.xcodeproj/project.pbxproj")
+          if project.exists():
+              content = project.read_text()
+              content = re.sub(
+                  r"MACOSX_DEPLOYMENT_TARGET = [0-9.]+;",
+                  "MACOSX_DEPLOYMENT_TARGET = 10.15;",
+                  content,
+              )
+              project.write_text(content)
+          PY
 
       - name: Install dependencies
         run: flutter pub get
