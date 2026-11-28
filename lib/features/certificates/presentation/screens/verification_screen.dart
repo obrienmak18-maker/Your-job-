@@ -5,7 +5,6 @@ import 'package:your_job/core/theme/app_colors.dart';
 import 'package:your_job/core/theme/app_radius.dart';
 import 'package:your_job/core/theme/app_spacing.dart';
 import 'package:your_job/core/theme/app_typography.dart';
-import 'package:your_job/shared/widgets/widgets.dart';
 
 /// Public verification screen for a Career Pack.
 class VerificationScreen extends StatelessWidget {
@@ -18,9 +17,9 @@ class VerificationScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Note: In a real app, this would fetch data based on packId.
-    // For now, we mock the success state.
-    final bool isVerified = true;
+    // No trusted server-side verification endpoint is configured yet.
+    // Never display a certificate as valid without checking the issuer's database.
+    const bool isVerificationAvailable = false;
 
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -39,7 +38,7 @@ class VerificationScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            if (isVerified)
+            if (isVerificationAvailable)
               Container(
                 padding: const EdgeInsets.all(AppSpacing.lg),
                 decoration: BoxDecoration(
@@ -52,12 +51,12 @@ class VerificationScreen extends StatelessWidget {
                     Icon(PhosphorIconsFill.checkCircle, size: 64, color: AppColors.success),
                     const SizedBox(height: AppSpacing.md),
                     Text(
-                      'Career Pack Valide',
+                      'Career Pack vérifiable bientôt',
                       style: AppTypography.h2.copyWith(color: AppColors.success),
                     ),
                     const SizedBox(height: AppSpacing.sm),
                     Text(
-                      'Ce certificat a bien été délivré par YOUR JOB.',
+                      'La vérification officielle n’est pas encore disponible.',
                       style: AppTypography.body,
                       textAlign: TextAlign.center,
                     ),
@@ -74,11 +73,17 @@ class VerificationScreen extends StatelessWidget {
                 ),
                 child: Column(
                   children: [
-                    Icon(PhosphorIconsFill.warningCircle, size: 64, color: AppColors.error),
+                    Icon(PhosphorIconsFill.warningCircle, size: 64, color: AppColors.textSecondary),
                     const SizedBox(height: AppSpacing.md),
                     Text(
-                      'Non valide',
-                      style: AppTypography.h2.copyWith(color: AppColors.error),
+                      'Vérification indisponible',
+                      style: AppTypography.h2.copyWith(color: AppColors.textPrimary),
+                    ),
+                    const SizedBox(height: AppSpacing.sm),
+                    Text(
+                      'Ce code ne peut pas encore être confirmé auprès de la base officielle YOUR JOB.',
+                      style: AppTypography.body,
+                      textAlign: TextAlign.center,
                     ),
                   ],
                 ),
@@ -89,16 +94,11 @@ class VerificationScreen extends StatelessWidget {
             const SizedBox(height: AppSpacing.md),
             
             _buildDetailRow('Identifiant', packId),
-            _buildDetailRow('Statut', 'Vérifié'),
-            _buildDetailRow('Date d\'obtention', 'Aujourd\'hui'),
+            _buildDetailRow('Statut', 'Non vérifiable pour le moment'),
+            _buildDetailRow('Date d\'obtention', 'Non disponible'),
             
             const SizedBox(height: AppSpacing.xl),
-            YJButton(label: 'Voir le portfolio',
-              icon: PhosphorIconsRegular.briefcase,
-              onPressed: () {
-                // Navigate to public portfolio
-              },
-            ),
+
           ],
         ),
       ),
