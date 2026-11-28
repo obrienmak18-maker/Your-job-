@@ -1,4 +1,4 @@
-﻿import 'package:firebase_auth/firebase_auth.dart';
+﻿import 'package:firebase_auth/firebase_firebaseAuth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
 /// Authentication result wrapper.
@@ -20,23 +20,38 @@ final class AuthFailure extends AuthResult {
 /// Firebase Authentication service abstraction.
 /// All auth operations go through this service.
 final class AuthService {
-  final FirebaseAuth _auth;
+  final FirebaseAuth? _auth;
   final GoogleSignIn _googleSignIn;
 
   AuthService({
     FirebaseAuth? auth,
     GoogleSignIn? googleSignIn,
-  })  : _auth = auth ?? FirebaseAuth.instance,
+  })  : _auth = auth,
         _googleSignIn = googleSignIn ?? GoogleSignIn();
 
+  FirebaseAuth get _firebaseAuth => _auth ?? FirebaseAuth.instance;
+
   /// Stream of authentication state changes.
-  Stream<User?> get authStateChanges => _auth.authStateChanges();
+  /// An empty stream keeps the app usable when Firebase has not been configured.
+  Stream<User?> get authStateChanges {
+    try {
+      return _firebaseAuth.authStateChanges();
+    } catch (_) {
+      return const Stream<User?>.empty();
+    }
+  }
 
   /// Current user if authenticated.
-  User? get currentUser => _auth.currentUser;
+  User? get currentUser {
+    try {
+      return _firebaseAuth.currentUser;
+    } catch (_) {
+      return null;
+    }
+  }
 
   /// Whether the user is authenticated.
-  bool get isAuthenticated => _auth.currentUser != null;
+  bool get isAuthenticated => currentUser != null;
 
   /// Sign up with email and password.
   Future<AuthResult> signUpWithEmail({
@@ -45,7 +60,7 @@ final class AuthService {
     required String displayName,
   }) async {
     try {
-      final credential = await _auth.createUserWithEmailAndPassword(
+      final credential = await _firebaseAuth.createUserWithEmailAndPassword(
         email: email.trim(),
         password: password,
       );
@@ -71,7 +86,7 @@ final class AuthService {
     required String password,
   }) async {
     try {
-      final credential = await _auth.signInWithEmailAndPassword(
+      final credential = await _firebaseAuth.signInWithEmailAndPassword(
         email: email.trim(),
         password: password,
       );
@@ -100,7 +115,7 @@ final class AuthService {
         idToken: googleAuth.idToken,
       );
 
-      final result = await _auth.signInWithCredential(credential);
+      final result = await _firebaseAuth.signInWithCredential(credential);
       return AuthSuccess(result.user!);
     } on FirebaseAuthException catch (e) {
       return AuthFailure(
@@ -114,14 +129,22 @@ final class AuthService {
 
   /// Sign out the current user.
   Future<void> signOut() async {
-    await _googleSignIn.signOut();
-    await _auth.signOut();
+    try {
+      await _googleSignIn.signOut();
+    } catch (_) {
+      // Google Sign-In may be unavailable on an unsupported or unconfigured target.
+    }
+    try {
+      await _firebaseAuth.signOut();
+    } catch (_) {
+      // Keep local sign-out possible when Firebase is not configured.
+    }
   }
 
   /// Send password reset email.
   Future<AuthResult> sendPasswordResetEmail(String email) async {
     try {
-      await _auth.sendPasswordResetEmail(email: email.trim());
+      await _firebaseAuth.sendPasswordResetEmail(email: email.trim());
       return AuthSuccess();
     } on FirebaseAuthException catch (e) {
       return AuthFailure(
@@ -136,7 +159,7 @@ final class AuthService {
   /// Delete the current user account.
   Future<AuthResult> deleteAccount() async {
     try {
-      await _auth.currentUser?.delete();
+      await _firebaseAuth.currentUser?.delete();
       return AuthSuccess();
     } on FirebaseAuthException catch (e) {
       return AuthFailure(
