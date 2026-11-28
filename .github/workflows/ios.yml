@@ -144,14 +144,14 @@ jobs:
           podfile = Path("macos/Podfile")
           content = podfile.read_text()
           updated, count = re.subn(
-              r"^\\s*#?\\s*platform :osx,.*$",
+              r"^\s*#?\s*platform :osx,.*$",
               "platform :osx, '10.15'",
               content,
               count=1,
               flags=re.MULTILINE,
           )
           if count == 0:
-              updated = "platform :osx, '10.15'\\n" + content
+              updated = "platform :osx, '10.15'\n" + content
           podfile.write_text(updated)
 
           project = Path("macos/Runner.xcodeproj/project.pbxproj")
