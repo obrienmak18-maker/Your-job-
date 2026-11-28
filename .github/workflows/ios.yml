@@ -71,14 +71,14 @@ jobs:
           podfile = Path("ios/Podfile")
           content = podfile.read_text()
           updated, count = re.subn(
-              r"^\\s*#?\\s*platform :ios,.*$",
+              r"^\s*#?\s*platform :ios,.*$",
               "platform :ios, '13.0'",
               content,
               count=1,
               flags=re.MULTILINE,
           )
           if count == 0:
-              updated = "platform :ios, '13.0'\\n" + content
+              updated = "platform :ios, '13.0'\n" + content
           podfile.write_text(updated)
           PY
 
