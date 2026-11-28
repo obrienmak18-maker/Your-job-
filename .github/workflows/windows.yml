@@ -14,7 +14,7 @@ env:
 jobs:
   analyze-and-test:
     name: Analyze & Test
-    runs-on: windows-latest
+    runs-on: windows-2022
     steps:
       - uses: actions/checkout@v4
 
@@ -43,7 +43,7 @@ jobs:
   build-windows-release:
     name: Windows Release
     needs: analyze-and-test
-    runs-on: windows-latest
+    runs-on: windows-2022
     steps:
       - uses: actions/checkout@v4
 
