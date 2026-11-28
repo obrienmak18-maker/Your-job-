@@ -28,6 +28,9 @@ jobs:
       - name: Generate platform files
         run: flutter create . --org com.yourjob --platforms=windows --project-name your_job
 
+      - name: Remove Flutter template widget test
+        shell: pwsh
+        run: if (Test-Path test/widget_test.dart) { Remove-Item test/widget_test.dart }
       - name: Install dependencies
         run: flutter pub get
 
