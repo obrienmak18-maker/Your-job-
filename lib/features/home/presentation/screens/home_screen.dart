@@ -110,9 +110,9 @@ class HomeScreen extends ConsumerWidget {
       ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => context.push(AppRoutes.aiCoach),
-        label: const Text('Coach IA'),
         backgroundColor: AppColors.primary,
-        child: const Icon(PhosphorIconsRegular.robot, color: AppColors.textPrimary),
+        icon: const Icon(PhosphorIconsRegular.robot, color: AppColors.textPrimary),
+        label: const Text('Coach IA'),
       ),
     );
   }
