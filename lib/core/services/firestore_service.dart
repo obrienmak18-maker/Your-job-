@@ -1,4 +1,4 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:cloud_firestore/cloud_database.dart';
 import 'package:your_job/features/orientation/domain/models/career.dart';
 
 /// User profile data persisted in Firestore.
@@ -104,16 +104,17 @@ class UserProfile {
 
 /// Firestore service for user data persistence.
 final class FirestoreService {
-  final FirebaseFirestore _firestore;
+  final FirebaseFirestore? _firestore;
 
-  FirestoreService({FirebaseFirestore? firestore})
-      : _firestore = firestore ?? FirebaseFirestore.instance;
+  FirestoreService({FirebaseFirestore? firestore}) : _firestore = firestore;
+
+  FirebaseFirestore get _database => _firestore ?? FirebaseFirestore.instance;
 
   static const String _usersCollection = 'users';
 
   /// Save or update user profile in Firestore.
   Future<void> saveUserProfile(UserProfile profile) async {
-    await _firestore
+    await _database
         .collection(_usersCollection)
         .doc(profile.uid)
         .set(profile.toMap(), SetOptions(merge: true));
@@ -122,14 +123,14 @@ final class FirestoreService {
   /// Get user profile by UID.
   Future<UserProfile?> getUserProfile(String uid) async {
     final doc =
-        await _firestore.collection(_usersCollection).doc(uid).get();
+        await _database.collection(_usersCollection).doc(uid).get();
     if (!doc.exists || doc.data() == null) return null;
     return UserProfile.fromMap(doc.data()!, doc.id);
   }
 
   /// Stream user profile for real-time updates.
   Stream<UserProfile?> streamUserProfile(String uid) {
-    return _firestore
+    return _database
         .collection(_usersCollection)
         .doc(uid)
         .snapshots()
@@ -141,8 +142,8 @@ final class FirestoreService {
 
   /// Update user XP and recalculate level.
   Future<UserProfile> addXp(String uid, double xpAmount) async {
-    return await _firestore.runTransaction((transaction) async {
-      final ref = _firestore.collection(_usersCollection).doc(uid);
+    return await _database.runTransaction((transaction) async {
+      final ref = _database.collection(_usersCollection).doc(uid);
       final doc = await transaction.get(ref);
       if (!doc.exists) throw Exception('User not found');
 
@@ -159,7 +160,7 @@ final class FirestoreService {
 
   /// Update the selected career for a user.
   Future<void> updateSelectedCareer(String uid, Career career) async {
-    await _firestore.collection(_usersCollection).doc(uid).update({
+    await _database.collection(_usersCollection).doc(uid).update({
       'selectedCareerId': career.id,
       'selectedCareerTitle': career.title,
     });
@@ -167,8 +168,8 @@ final class FirestoreService {
 
   /// Update streak and last active date.
   Future<void> updateStreak(String uid) async {
-    await _firestore.runTransaction((transaction) async {
-      final ref = _firestore.collection(_usersCollection).doc(uid);
+    await _database.runTransaction((transaction) async {
+      final ref = _database.collection(_usersCollection).doc(uid);
       final doc = await transaction.get(ref);
       if (!doc.exists) return;
 
@@ -189,7 +190,7 @@ final class FirestoreService {
 
   /// Delete a user's profile data.
   Future<void> deleteUserProfile(String uid) async {
-    await _firestore.collection(_usersCollection).doc(uid).delete();
+    await _database.collection(_usersCollection).doc(uid).delete();
   }
 
   /// Calculate level from XP (simple formula: level = 1 + XP / 100).
