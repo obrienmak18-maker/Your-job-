@@ -5,13 +5,12 @@ import 'package:your_job/core/router/app_router.dart';
 import 'package:your_job/core/theme/app_theme.dart';
 import 'package:your_job/core/storage/offline_storage.dart';
 import 'package:your_job/core/services/firebase_service.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // Load environment variables
-  await dotenv.load(fileName: ".env");
+  // Provider API keys must never be loaded from a client-side .env file.
+  // AI requests will be enabled through a secured backend endpoint.
 
   // Initialize offline storage
   await OfflineStorageService.initialize();
